@@ -1,0 +1,132 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261105-6_insert_notification_templates
+      author: Safoev.DZ
+      changes:
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440001"
+              - column:
+                  name: event_type
+                  value: "booking.requested"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Здравствуйте! Заявка на бронирование {{bookingId}} принята. Даты: {{checkIn}} — {{checkOut}}."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440002"
+              - column:
+                  name: event_type
+                  value: "booking.confirmed"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Бронь {{bookingId}} подтверждена. Заезд {{checkIn}}, выезд {{checkOut}}. Сумма: {{totalPrice}} {{currency}}."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440003"
+              - column:
+                  name: event_type
+                  value: "booking.confirmed"
+              - column:
+                  name: channel
+                  value: "VOICE"
+              - column:
+                  name: template_body
+                  value: "Здравствуйте! Напоминаем о бронировании {{bookingId}}. Заезд {{checkIn}}."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440004"
+              - column:
+                  name: event_type
+                  value: "booking.cancelled"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Бронь {{bookingId}} отменена. Причина: {{reason}}."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440005"
+              - column:
+                  name: event_type
+                  value: "booking.checked_out"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Спасибо за проживание! Будем рады видеть вас снова."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440006"
+              - column:
+                  name: event_type
+                  value: "payment.completed"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Оплата по брони {{bookingId}} на сумму {{amount}} {{currency}} прошла успешно."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440007"
+              - column:
+                  name: event_type
+                  value: "payment.failed"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Оплата по брони {{bookingId}} не прошла: {{message}}."
+
+        - insert:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  value: "990e8400-e29b-41d4-a716-446655440008"
+              - column:
+                  name: event_type
+                  value: "refund.completed"
+              - column:
+                  name: channel
+                  value: "SMS"
+              - column:
+                  name: template_body
+                  value: "Возврат по брони {{bookingId}} на сумму {{amount}} {{currency}} выполнен."

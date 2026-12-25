@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261105-5_change_notification_log_event_unique
+      author: Safoev.DZ
+      changes:
+        - dropUniqueConstraint:
+            tableName: notification_log
+            constraintName: uq_notification_log_event_id
+        - addUniqueConstraint:
+            tableName: notification_log
+            columnNames: event_id, channel
+            constraintName: uq_notification_log_event_channel

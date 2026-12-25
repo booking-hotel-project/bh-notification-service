@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261105-2_create_notification_template_table
+      author: Safoev.DZ
+      changes:
+        - createTable:
+            tableName: notification_template
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: event_type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: channel
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: template_body
+                  type: text
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: notification_template
+            columnNames: event_type, channel
+            constraintName: uq_notification_template_event_channel
+
+        - sql:
+            sql: |
+              ALTER TABLE notification_template
+                  ADD CONSTRAINT ck_notification_template_channel
+                  CHECK (channel IN ('SMS', 'VOICE'));

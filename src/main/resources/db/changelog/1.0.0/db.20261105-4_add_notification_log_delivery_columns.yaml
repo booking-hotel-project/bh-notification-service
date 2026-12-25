@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261105-4_add_notification_log_delivery_columns
+      author: Safoev.DZ
+      changes:
+        - addColumn:
+            tableName: notification_log
+            columns:
+              - column:
+                  name: event_type
+                  type: varchar(100)
+              - column:
+                  name: message_body
+                  type: text
+              - column:
+                  name: scheduled_at
+                  type: timestamp with time zone

@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-1_create_notification_log_table.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-2_create_notification_template_table.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-3_extend_notification_log_table.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-4_add_notification_log_delivery_columns.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-5_change_notification_log_event_unique.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: db.20261105-6_insert_notification_templates.yaml

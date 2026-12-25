@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: bh-notification-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bh_notification
+    username: postgres
+    password: 233122
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  cache:
+    type: caffeine
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id: bh-notification-service
+    admin:
+      fail-fast: false
+    consumer:
+      group-id: bh-notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      enable-auto-commit: false
+    listener:
+      ack-mode: record
+      missing-topics-fatal: false
+
+server:
+  port: 8086
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+app:
+  clients:
+    user-service-url: ${USER_SERVICE_URL:http://localhost:8081}
+  notification:
+    provider: mock
+    reminder-days-before: 1
+    scheduler-delay-ms: 30000
+    max-attempts: 3
+    retry-delay-ms: 500
+  kafka:
+    topics:
+      booking-requested: booking.requested
+      booking-confirmed: booking.confirmed
+      booking-cancelled: booking.cancelled
+      booking-checked-out: booking.checked_out
+      payment-completed: payment.completed
+      payment-failed: payment.failed
+      refund-completed: refund.completed
+
+audit-proof:
+  enabled: true
+  chain-id: notification
+  web:
+    enabled: true
+  keys:
+    enabled: true
+    provider: auto
+    algorithm: Ed25519
+    key-id: hotel-notification-local
+    auto:
+      directory: /app/audit-keys/notification
+  checkpoints:
+    enabled: true
+    initial-delay: PT5S
+    fixed-delay: PT10S

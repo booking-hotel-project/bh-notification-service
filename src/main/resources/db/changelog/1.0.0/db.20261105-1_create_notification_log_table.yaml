@@ -1,0 +1,61 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261105-1_create_notification_log_table
+      author: Safoev.DZ
+      changes:
+        - createTable:
+            tableName: notification_log
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: channel
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: PENDING
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sent_at
+                  type: timestamp with time zone
+
+        - sql:
+            sql: |
+              ALTER TABLE notification_log
+                  ADD CONSTRAINT ck_notification_log_channel CHECK (channel IN ('SMS', 'VOICE'));
+              ALTER TABLE notification_log
+                  ADD CONSTRAINT ck_notification_log_status CHECK (status IN ('PENDING', 'SENT', 'FAILED'));
+
+        - createIndex:
+            indexName: ix_notification_log_user_id
+            tableName: notification_log
+            columns:
+              - column:
+                  name: user_id
+
+        - createIndex:
+            indexName: ix_notification_log_status
+            tableName: notification_log
+            columns:
+              - column:
+                  name: status
+
+        - createIndex:
+            indexName: ix_notification_log_sent_at
+            tableName: notification_log
+            columns:
+              - column:
+                  name: sent_at
